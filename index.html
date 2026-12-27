@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>آلة حاسبة JavaScript</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0f0f1a;color:#fff;min-height:100vh}
+header{background:#15152b;padding:25px 8%;border-bottom:3px solid #ffc107}
+header h1{color:#ffc107;font-size:30px}
+header p{color:#ccc;margin-top:5px}
+main{display:flex;justify-content:center;padding:50px 15px}
+.calculator{background:#1a1a2e;width:360px;max-width:100%;padding:25px;border-radius:20px;border:1px solid #333}
+.calculator h2{color:#ffc107;font-size:15px;text-align:center;letter-spacing:2px;margin-bottom:20px}
+#display{background:#0b0b16;color:#fff;font-size:42px;text-align:left;direction:ltr;padding:25px 20px;border-radius:12px;margin-bottom:20px;overflow:hidden;min-height:92px}
+.buttons{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+button{background:#2a2a40;color:#fff;border:none;padding:18px 0;font-size:20px;border-radius:12px;cursor:pointer;transition:0.2s}
+button:hover{transform:scale(1.05)}
+.clear{background:#4a1f2b;color:#ff4d6d}
+.operator{background:#4a3a1a;color:#ffc107}
+.zero{grid-column:span 2}
+.equals{grid-column:span 4;background:#ffc107;color:#111;font-weight:bold;font-size:24px}
+.keys{max-width:900px;margin:0 auto 40px;background:#15152b;padding:20px;border-radius:12px;border:1px solid #333;line-height:2}
+.keys h3{color:#ffc107}
+kbd{background:#2a2a40;padding:2px 8px;border-radius:5px;direction:ltr;display:inline-block}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>المهمة 01 - آلة حاسبة تفاعلية</h1>
+  <p>الأسبوع 08 - أساسيات JavaScript</p>
+</header>
+
+<main>
+  <div class="calculator">
+    <h2>آلة حاسبة بلغة JAVASCRIPT</h2>
+    <div id="display">0</div>
+    <div class="buttons">
+      <button class="clear" onclick="clearAll()">C</button>
+      <button class="clear" onclick="deleteLast()">⌫</button>
+      <button class="operator" onclick="addValue('%')">%</button>
+      <button class="operator" onclick="addValue('/')">÷</button>
+
+      <button onclick="addValue('7')">7</button>
+      <button onclick="addValue('8')">8</button>
+      <button onclick="addValue('9')">9</button>
+      <button class="operator" onclick="addValue('*')">×</button>
+
+      <button onclick="addValue('4')">4</button>
+      <button onclick="addValue('5')">5</button>
+      <button onclick="addValue('6')">6</button>
+      <button class="operator" onclick="addValue('-')">−</button>
+
+      <button onclick="addValue('1')">1</button>
+      <button onclick="addValue('2')">2</button>
+      <button onclick="addValue('3')">3</button>
+      <button class="operator" onclick="addValue('+')">+</button>
+
+      <button class="zero" onclick="addValue('0')">0</button>
+      <button onclick="addValue('.')">.</button>
+      <button onclick="calculate()">=</button>
+    </div>
+  </div>
+</main>
+
+<div class="keys">
+  <h3>اختصارات لوحة المفاتيح</h3>
+  <p>استخدم <kbd>0-9</kbd> لإدخال الأرقام، و <kbd>+ - * /</kbd> للعمليات الحسابية، و <kbd>Enter</kbd> أو <kbd>=</kbd> لحساب النتيجة، و <kbd>Escape</kbd> للمسح، و <kbd>Backspace</kbd> لحذف آخر رقم.</p>
+</div>
+
+<script>
+let display = document.getElementById("display");
+let value = "";
+
+function show(){
+  display.textContent = value === "" ? "0" : value.replaceAll("*","×").replaceAll("/","÷");
+}
+function addValue(v){
+  value += v;
+  show();
+}
+function clearAll(){
+  value = "";
+  show();
+}
+function deleteLast(){
+  value = value.slice(0,-1);
+  show();
+}
+function calculate(){
+  try{
+    let result = Function("return (" + value + ")")();
+    value = String(Math.round(result * 100000000) / 100000000);
+  }catch{
+    value = "";
+    display.textContent = "خطأ";
+    return;
+  }
+  show();
+}
+document.addEventListener("keydown", function(e){
+  if("0123456789.+-*/%".includes(e.key)) addValue(e.key);
+  else if(e.key === "Enter" || e.key === "=") calculate();
+  else if(e.key === "Escape") clearAll();
+  else if(e.key === "Backspace") deleteLast();
+});
+</script>
+
+</body>
+</html>
